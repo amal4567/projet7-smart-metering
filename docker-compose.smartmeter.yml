@@ -1,0 +1,51 @@
+
+services:
+  kafka-smartmeter:
+    image: apache/kafka:3.9.1
+    container_name: kafka-smartmeter
+    hostname: kafka-smartmeter
+    ports:
+      - "9093:9093"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      KAFKA_LISTENERS: PLAINTEXT://:19093,CONTROLLER://:19094,EXTERNAL://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-smartmeter:19093,EXTERNAL://localhost:9093
+
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-smartmeter:19094
+
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+      CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+
+    volumes:
+      - smartmeter_kafka_data:/var/lib/kafka/data
+
+    networks:
+      - fichier_tp4_default
+  kafka-ui-smartmeter:
+    image: provectuslabs/kafka-ui:v0.7.2
+    container_name: kafka-ui-smartmeter
+    ports:
+      - "8086:8080"
+    environment:
+      DYNAMIC_CONFIG_ENABLED: "false"
+      KAFKA_CLUSTERS_0_NAME: Smart-Metering
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-smartmeter:19093
+    depends_on:
+      - kafka-smartmeter
+    networks:
+      - fichier_tp4_default
+volumes:
+  smartmeter_kafka_data:
+
+networks:
+  fichier_tp4_default:
+    external: true
