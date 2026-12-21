@@ -1,0 +1,31 @@
+name: smartmeter-flink
+
+x-flink: &flink
+  image: flink:2.1.0-scala_2.12-java17
+  environment:
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: kappa-jobmanager
+      taskmanager.numberOfTaskSlots: 4
+  volumes:
+    - ./kappa/lib/flink-sql-connector-kafka-5.0.0-2.1.jar:/opt/flink/lib/flink-sql-connector-kafka-5.0.0-2.1.jar
+  networks:
+    - fichier_tp4_default
+
+services:
+  kappa-jobmanager:
+    <<: *flink
+    container_name: kappa-jobmanager
+    command: jobmanager
+    ports:
+      - "18083:8081"
+
+  kappa-taskmanager:
+    <<: *flink
+    container_name: kappa-taskmanager
+    command: taskmanager
+    depends_on:
+      - kappa-jobmanager
+
+networks:
+  fichier_tp4_default:
+    external: true
