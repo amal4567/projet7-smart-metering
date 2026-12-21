@@ -15,8 +15,9 @@ py producer\prepare_dataset.py
 
 ```powershell
 # Une seule fois, uniquement si le réseau n'existe pas encore
-docker network create fichier_tp4_default
-
+if (-not (docker network ls -q --filter "name=^fichier_tp4_default$")) {
+  docker network create fichier_tp4_default
+}
 # Connecteur Kafka pour Flink (non versionné dans Git)
 mkdir -Force kappa\lib
 Invoke-WebRequest -Uri "https://repo.maven.apache.org/maven2/org/apache/flink/flink-sql-connector-kafka/5.0.0-2.1/flink-sql-connector-kafka-5.0.0-2.1.jar" -OutFile "kappa\lib\flink-sql-connector-kafka-5.0.0-2.1.jar"
