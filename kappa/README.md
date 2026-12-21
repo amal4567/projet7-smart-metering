@@ -166,13 +166,15 @@ The INSERT statements create continuous streaming jobs. Their status can be chec
 
 The Kappa implementation was tested with Kafka and Flink.
 
+Latest clean test (2026-12-21): 100 input measurements, no duplicates.
+
 ### Original processing - threshold 5 kW
 
 - Input topic: conso
 - Output topic: alertes
 - Window sizes: 5 minutes and 1 hour
 - Peak detection condition: maximum_kw >= 5.0
-- Observed output during the test: 15 alert messages
+- Observed output during the test: 8 alert messages
 
 ### Replay processing - threshold 6 kW
 
@@ -180,11 +182,7 @@ The Kappa implementation was tested with Kafka and Flink.
 - Output topic: alertes_rejeu
 - Window sizes: 5 minutes and 1 hour
 - Peak detection condition: maximum_kw >= 6.0
-- Observed output during the test: 8 alert messages
-
-All observed replay alerts had seuil_kw = 6.0 and maximum_kw >= 6.0.
-
-Both 5-minute and 1-hour replay windows produced alert messages.
+- Observed output during the test: 5 alert messages
 
 These results demonstrate Kafka replay and reprocessing with a modified threshold.
 
