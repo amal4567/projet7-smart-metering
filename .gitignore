@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Dataset volumineux
+data/*
+!data/README.md
+
+dataset/*
+!dataset/README.md
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+kappa/lib/

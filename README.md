@@ -357,3 +357,15 @@ Pour comparer correctement Batch et Streaming, nous devons :
 ---
 
 **Projet réalisé par : Amal, Salma et Hajar.**
+## Documentation
+
+### Architecture Lambda
+Voir [docs/lambda_architecture.md](docs/lambda_architecture.md).
+
+### Avancement de la partie Amal
+Voir [docs/amal_status.md](docs/amal_status.md).
+
+## Installation
+
+```powershell
+py -m pip install -r requirements.txt
