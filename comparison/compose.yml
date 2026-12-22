@@ -1,0 +1,38 @@
+# Cluster éphémère propre à la comparaison, indépendant des quatre jobs de Salma.
+x-flink: &flink
+  image: flink:2.1.0-scala_2.12-java17
+  environment:
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: jm
+      taskmanager.numberOfTaskSlots: 1
+      parallelism.default: 1
+  volumes:
+    - ../kappa/lib/flink-sql-connector-kafka-5.0.0-2.1.jar:/opt/flink/lib/connector.jar:ro
+    - ./hourly.sql:/opt/flink/hourly.sql:ro
+services:
+  kafka-smartmeter:
+    image: apache/kafka:3.9.1
+    ports:
+      - "127.0.0.1:19095:9093"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:19093,CONTROLLER://:19094,EXTERNAL://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-smartmeter:19093,EXTERNAL://127.0.0.1:19095
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-smartmeter:19094
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+  jm:
+    <<: *flink
+    command: jobmanager
+    ports:
+      - "127.0.0.1:18094:8081"
+  tm:
+    <<: *flink
+    command: taskmanager
+    depends_on: [jm]

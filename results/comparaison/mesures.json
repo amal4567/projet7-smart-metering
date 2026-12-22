@@ -1,0 +1,61 @@
+{
+  "messages": 1442,
+  "duree_envoi_s": 15.1225,
+  "messages_s": 95.35,
+  "offsets": [
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1414,
+      "lag": 28
+    },
+    {
+      "fin": 1442,
+      "offset_valide": 1442,
+      "lag": 0
+    }
+  ],
+  "latence_mediane_ms": 335.69,
+  "heures_conformes": 24,
+  "heures_pic": 5,
+  "ecart_max_kw": 3.33333e-05
+}

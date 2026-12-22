@@ -1,6 +1,13 @@
  
 # Projet 7 — Analyse de la consommation électrique : Compteurs électriques intelligents
 
+**Démonstration de Hajar.** [Tableau horaire](results/comparaison/comparaison.csv),
+[résultats et analyse](docs/rapport_hajar.md) et [guide de la comparaison](comparison/README.md).
+La [présentation](docs/Hajar-Projet-7.pptx) et la [fiche de préparation à l’oral](docs/oral_hajar.md) accompagnent la démonstration.
+Pour ouvrir les graphiques sans Docker, ouvrir `results/comparaison/dashboard.html` dans le navigateur.
+Pour relancer la comparaison sous Windows, démarrer Docker Desktop et lancer
+`py -m comparison.start` depuis la racine.
+
 ## 1. Présentation du projet
 
 **Module :** Traitement des données en temps réel  
@@ -201,19 +208,19 @@ Topic : conso
 | Technologie | Utilisation |
 |---|---|
 | Python | Préparation des données et producteur |
-| Pandas | Nettoyage et manipulation du dataset |
+| Python csv | Nettoyage et calcul des moyennes batch |
 | Apache Kafka | Transmission et stockage des événements |
 | Kafka UI | Visualisation des topics et messages |
 | Docker | Environnement d'exécution |
-| Apache Flink ou Spark Structured Streaming | Traitement Streaming (choix à confirmer) |
-| Python / Pandas | Traitement Batch et analyse |
+| Apache Flink SQL | Fenêtres temporelles et alertes |
+| Delta Lake, PyArrow et Matplotlib | Tables locales, comparaison et graphiques |
 | Git & GitHub | Gestion du code et collaboration |
 
 ---
 
 ## 8. Format des messages Kafka
 
-Le format JSON commun sera validé par les trois membres.
+Le producteur et les jobs Flink partagent ce format JSON.
 
 Exemple proposé :
 
@@ -243,30 +250,28 @@ projet7-smart-metering/
 ├── README.md
 ├── requirements.txt
 │
-├── dataset/
-│   └── README.md
-│
-├── docker/
-│   └── docker-compose.yml
+├── data/                         # Données locales, hors Git
+├── docker-compose.smartmeter.yml
+├── docker-compose.flink.yml
 │
 ├── producer/
 │   └── producer.py
 │
-├── lambda/
-│   └── batch_processing.py
+├── batch/
+│   └── batch_analysis.py
 │
 ├── kappa/
-│   └── flink_streaming.sql
-│
-├── lakehouse/
-│   └── README.md
+│   └── sql/
 │
 ├── comparison/
-│   └── README.md
+│   ├── README.md
+│   ├── demo.py
+│   ├── hourly.sql
+│   └── lakehouse.py
 │
-├── results/
-│
-└── screenshots/
+├── docs/
+└── results/
+    └── comparaison/
 ```
 
 Chaque membre doit déposer son code, ses résultats et ses captures d'écran dans le dossier correspondant à sa partie.
@@ -369,3 +374,7 @@ Voir [docs/amal_status.md](docs/amal_status.md).
 
 ```powershell
 py -m pip install -r requirements.txt
+```
+
+Suivre le [guide Kafka et Flink](docs/guide_execution.md) pour les alertes de Salma.
+La [démonstration de Hajar](comparison/README.md) utilise un cluster temporaire indépendant.
